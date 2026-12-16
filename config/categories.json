@@ -1,0 +1,40 @@
+{
+  "Rental": [
+    "rental",
+    "renting",
+    "equipment hire",
+    "vehicle hire",
+    "property leasing"
+  ],
+  "Manufacturing": [
+    "manufacturing",
+    "manufacturer",
+    "factory",
+    "production",
+    "industrial production"
+  ],
+  "Logistics": [
+    "logistics",
+    "transportation",
+    "freight",
+    "shipping",
+    "supply chain",
+    "warehousing"
+  ],
+  "IT": [
+    "information technology",
+    "software",
+    "IT services",
+    "IT",
+    "technology",
+    "computer services"
+  ],
+  "Education": [
+    "education",
+    "educational",
+    "school",
+    "college",
+    "training",
+    "e-learning"
+  ]
+}
