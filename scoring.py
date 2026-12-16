@@ -47,12 +47,12 @@ def score_business(record, weights=None, categories=None):
     weights = validate_weights(weights)
     industry = classify_industry(record.get("industry_text", ""), categories)
     raw_product_service = str(record.get("product_service", "")).strip().casefold()
-    product_service = (
-        "Product" if raw_product_service == "product"
-        else "Service" if raw_product_service == "service"
-        else "Unknown"
-    )
-
+    product_service = {
+        "product": "Product",
+        "service": "Service",
+        "both": "Both"
+        }.get(raw_product_service, "Unknown")
+    
     # Unknown industries receive neither industry nor product points.
     checks = {
         "industry": industry != "Unknown",

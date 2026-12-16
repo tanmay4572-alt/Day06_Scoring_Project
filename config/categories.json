@@ -36,5 +36,19 @@
     "college",
     "training",
     "e-learning"
-  ]
+  ],
+  "Retail": [
+    "retail",
+    "retailer",
+    "retail shop",
+    "retail store",
+    "shop",
+    "store",
+    "supermarket",
+    "grocery store",
+    "electronics shop",
+    "clothing store",
+    "department store",
+    "wholesale and retail"
+]
 }

@@ -1,0 +1,386 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #0b1220;
+    color: #f4f7ff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #25334a;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #6484f5;
+    margin-right: 8px;
+}
+
+.nav-label {
+    color: #8190aa;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.container {
+    width: 88%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.hero {
+    padding: 55px 0 35px;
+}
+
+.eyebrow, .section-label {
+    color: #829bff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 55px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #829bff;
+}
+
+.subtitle, .muted {
+    color: #9aa9c1;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.criteria {
+    display: flex;
+    gap: 35px;
+    margin-top: 25px;
+}
+
+.criteria div {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+}
+
+.criteria strong {
+    color: #dce5ff;
+    font-size: 19px;
+}
+
+.criteria small {
+    color: #8796b0;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.panel {
+    background: #121e32;
+    border: 1px solid #293954;
+    border-radius: 17px;
+    padding: 28px;
+    box-shadow: 0 15px 40px #0003;
+}
+
+.panel h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+form {
+    margin-top: 25px;
+}
+
+form > label {
+    display: block;
+    margin: 17px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #34445e;
+    border-radius: 8px;
+    background: #0c1628;
+    color: white;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #829bff;
+}
+
+.radio-group {
+    display: flex;
+    gap: 12px;
+}
+
+.radio-card {
+    flex: 1;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    padding: 13px;
+    background: #0c1628;
+    border: 1px solid #34445e;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.radio-card:has(input:checked) {
+    border-color: #829bff;
+    background: #1a2b4b;
+}
+
+.radio-card input {
+    accent-color: #829bff;
+}
+
+.hint {
+    display: block;
+    color: #8998b1;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #5879ee, #7888f1);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.empty-state {
+    min-height: 470px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.empty-icon {
+    font-size: 55px;
+    color: #829bff;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    max-width: 320px;
+    color: #91a0b8;
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+.score-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 25px 0;
+    border-bottom: 1px solid #293954;
+}
+
+.score-circle {
+    flex-shrink: 0;
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    border: 9px solid #708cff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.score-circle strong {
+    font-size: 34px;
+}
+
+.score-circle small {
+    color: #9aa9c1;
+    font-size: 10px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 10px;
+    background: #174b3e;
+    color: #65e3b3;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.status.fail {
+    background: #512c35;
+    color: #ffabb5;
+}
+
+.priority {
+    color: #c1cce0;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.breakdown-title {
+    margin: 25px 0 18px;
+    font-size: 16px;
+}
+
+.breakdown-item {
+    margin-bottom: 18px;
+}
+
+.breakdown-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.progress-track {
+    height: 7px;
+    border-radius: 10px;
+    background: #293954;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #627ff0, #56cfc4);
+    border-radius: 10px;
+}
+
+.reason {
+    color: #8998b1;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.disclaimer {
+    padding: 13px;
+    margin-top: 22px;
+    border: 1px solid #34445e;
+    border-radius: 8px;
+    color: #a5b2c7;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.reset-button {
+    background: transparent;
+    border: 1px solid #50658c;
+    color: #c4d1f0;
+}
+
+.error {
+    background: #512c35;
+    color: #ffbdc5;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 30px 7%;
+    margin-top: 25px;
+    color: #71819b;
+    font-size: 10px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 850px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .container {
+        width: 92%;
+    }
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .nav-label {
+        font-size: 8px;
+    }
+
+    .criteria {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}

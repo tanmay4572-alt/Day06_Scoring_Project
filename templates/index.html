@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadLens | Business Scoring</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            min-height: 100vh;
+            padding: 35px 16px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            color: #60a5fa;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-top: 28px;
+        }
+
+        .panel {
+            background: #151f32;
+            border: 1px solid #26354d;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 19px;
+        }
+
+        label, .field-title {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .optional {
+            color: #9ca3af;
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #34445e;
+            background: #0d1729;
+            color: white;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #60a5fa;
+        }
+
+        .choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .choice {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #0d1729;
+            border: 1px solid #34445e;
+            padding: 11px 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .choice input {
+            accent-color: #3b82f6;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .hint {
+            color: #9ca3af;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        #resultPanel {
+            display: none;
+            margin-top: 22px;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #60a5fa;
+            margin: 12px 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #1e3a5f;
+            margin: 8px 0 18px;
+            font-weight: bold;
+        }
+
+        .result-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #2b3a50;
+            font-size: 14px;
+        }
+
+        .result-line span:first-child {
+            color: #aab7ca;
+        }
+
+        .reason {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #fca5a5;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        .disclaimer {
+            color: #9ca3af;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <div class="brand">LeadLens</div>
+        <div class="hero">
+            <h1>Business Lead Scoring</h1>
+            <p>
+                Enter the available business information to evaluate
+                its industry match and lead priority.
+                You can leave unknown information blank.
+            </p>
+        </div>
+    </header>
+
+    <div class="layout">
+        <section class="panel">
+            <h2>Business Information</h2>
+
+            <form id="businessForm">
+
+                <div class="field">
+                    <label for="business_name">
+                        Business Name <span class="optional">(Optional)</span>
+                    </label>
+                    <input type="text" id="business_name"
+                           placeholder="e.g. City Electronics">
+                </div>
+
+                <div class="field">
+                    <label for="industry_text">
+                        Industry / Business Activity
+                        <span class="optional">(Optional)</span>
+                    </label>
+                    <input type="text" id="industry_text"
+                           placeholder="e.g. Retail shop, electronics store">
+                </div>
+
+                <div class="field">
+                    <span class="field-title">
+                        What does the business offer?
+                    </span>
+                    <div class="choices">
+                        <label class="choice">
+                            <input type="radio" name="product_service"
+                                   value="product">
+                            Products
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="product_service"
+                                   value="service">
+                            Services
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="product_service"
+                                   value="both">
+                            Both
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="location">
+                        Business Location
+                        <span class="optional">(Optional)</span>
+                    </label>
+                    <input type="text" id="location"
+                           placeholder="e.g. Panjim, Goa">
+                </div>
+
+                <div class="field">
+                    <span class="field-title">
+                        Geographic Match
+                    </span>
+                    <div class="choices">
+                        <label class="choice">
+                            <input type="radio" name="geography_matched"
+                                   value="true">
+                            Yes
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="geography_matched"
+                                   value="false">
+                            No
+                        </label>
+                    </div>
+                    <p class="hint">
+                        Select Yes only if the business matches your
+                        target geographic area. If unknown, leave blank.
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label for="contact">
+                        Contact Information
+                        <span class="optional">(Optional)</span>
+                    </label>
+                    <input type="text" id="contact"
+                           placeholder="Phone number or email">
+                </div>
+
+                <button type="submit" id="submitButton">
+                    Calculate Business Score
+                </button>
+
+                <p class="hint">
+                    Missing information is accepted and receives no
+                    points for the relevant scoring criterion.
+                </p>
+
+                <p class="error" id="errorMessage"></p>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Scoring Criteria</h2>
+
+            <div class="result-line">
+                <span>Industry Match</span><strong>40 points</strong>
+            </div>
+            <div class="result-line">
+                <span>Product / Service Match</span><strong>30 points</strong>
+            </div>
+            <div class="result-line">
+                <span>Geographic Match</span><strong>20 points</strong>
+            </div>
+            <div class="result-line">
+                <span>Contact Availability</span><strong>10 points</strong>
+            </div>
+
+            <p class="disclaimer">
+                Maximum score: 100 points. The score is based on the
+                configured rule-based criteria and the information
+                submitted by the user.
+            </p>
+        </section>
+    </div>
+
+    <section class="panel" id="resultPanel">
+        <h2>Business Scoring Result</h2>
+
+        <div id="resultBusiness"></div>
+        <div class="score" id="resultScore">0 / 100</div>
+        <div class="status" id="resultAssessment"></div>
+
+        <div class="result-line">
+            <span>Lead Priority</span>
+            <strong id="resultPriority"></strong>
+        </div>
+        <div class="result-line">
+            <span>Industry</span>
+            <strong id="resultIndustry"></strong>
+        </div>
+        <div class="result-line">
+            <span>Product / Service</span>
+            <strong id="resultProductService"></strong>
+        </div>
+        <div class="result-line">
+            <span>Location</span>
+            <strong id="resultLocation"></strong>
+        </div>
+
+        <h3 class="reason">Scoring Breakdown</h3>
+        <div id="resultReasons"></div>
+
+        <p class="disclaimer">
+            This is a rule-based business scoring result, not a guarantee
+            of sales conversion or business performance.
+        </p>
+    </section>
+
+</div>
+
+<script>
+    const form = document.getElementById("businessForm");
+    const submitButton = document.getElementById("submitButton");
+    const errorMessage = document.getElementById("errorMessage");
+    const resultPanel = document.getElementById("resultPanel");
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        errorMessage.textContent = "";
+        submitButton.disabled = true;
+        submitButton.textContent = "Calculating...";
+
+        const productService =
+            document.querySelector('input[name="product_service"]:checked');
+
+        const geography =
+            document.querySelector('input[name="geography_matched"]:checked');
+
+        const payload = {
+            business_name: document.getElementById("business_name").value,
+            industry_text: document.getElementById("industry_text").value,
+            product_service: productService ? productService.value : "",
+            location: document.getElementById("location").value,
+            geography_matched: geography
+                ? geography.value === "true"
+                : false,
+            contact: document.getElementById("contact").value
+        };
+
+        try {
+            const response = await fetch("/api/score", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Scoring request failed.");
+            }
+
+            document.getElementById("resultBusiness").textContent =
+                result.business_name;
+
+            document.getElementById("resultScore").textContent =
+                result.score + " / 100";
+
+            document.getElementById("resultAssessment").textContent =
+                result.lead_assessment;
+
+            document.getElementById("resultPriority").textContent =
+                result.lead_priority;
+
+            document.getElementById("resultIndustry").textContent =
+                result.industry;
+
+            document.getElementById("resultProductService").textContent =
+                result.product_service;
+
+            document.getElementById("resultLocation").textContent =
+                result.location || "Not provided";
+
+            const reasons = document.getElementById("resultReasons");
+            reasons.replaceChildren();
+
+            for (const [component, details] of
+                 Object.entries(result.component_reasons)) {
+                const line = document.createElement("div");
+                line.className = "result-line";
+
+                const description = document.createElement("span");
+                description.textContent = details.reason;
+
+                const points = document.createElement("strong");
+                points.textContent = details.points + " points";
+
+                line.append(description, points);
+                reasons.appendChild(line);
+            }
+
+            resultPanel.style.display = "block";
+            resultPanel.scrollIntoView({ behavior: "smooth" });
+
+        } catch (error) {
+            errorMessage.textContent = error.message;
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Calculate Business Score";
+        }
+    });
+</script>
+
+</body>
+</html>
